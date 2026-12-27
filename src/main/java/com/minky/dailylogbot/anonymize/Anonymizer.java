@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 설계 5절의 익명화. private 리포는 건수만 남기고 세부를 버린다.
+ * 익명화. private 리포는 건수만 남기고 세부를 버린다.
  *
  * <p>요약 이전에 거는 것은 study-log 가 읽기 공개인 것이 1차 이유지만, 이 지점에서 자르면
  * private 세부가 요약 API 로도 나가지 않는다 — 방어선 하나로 둘을 덮는다.

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** 설계 5절의 수집 규칙 그 자체. */
+/** 어느 리포의 어느 커밋 · PR 을 그날 활동으로 셀지 정하는 규칙. */
 public final class ActivityCollector {
 
 	/**
@@ -59,7 +59,7 @@ public final class ActivityCollector {
 
 	/**
 	 * 브랜치를 순회하고 sha 로 겹침을 걷어낸다. 기본 브랜치만 보면 그날 만들고 아직 머지하지
-	 * 않은 기능 브랜치의 커밋이 통째로 사라진다 — 사이클 하나가 자정을 넘기면 바로 그 경우다.
+	 * 않은 기능 브랜치의 커밋이 통째로 사라진다 — 브랜치 작업이 자정을 넘기면 바로 그 경우다.
 	 */
 	private List<DailyActivity.Commit> commitsIn(JsonNode repo, DayWindow window) {
 		String fullName = repo.path("full_name").asText();

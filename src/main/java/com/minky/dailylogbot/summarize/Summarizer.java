@@ -22,7 +22,7 @@ public final class Summarizer {
 	private static final DateTimeFormatter KST_TIME =
 			DateTimeFormatter.ofPattern("HH:mm").withZone(DayWindow.SEOUL);
 
-	/** 설계 6절의 요약 길이 상한. 넘기면 study-log 가 그 파일을 거부한다. */
+	/** 요약 길이 상한. 넘기면 study-log 가 그 파일을 거부한다. */
 	private static final int MAX_SUMMARY = 500;
 
 	/*

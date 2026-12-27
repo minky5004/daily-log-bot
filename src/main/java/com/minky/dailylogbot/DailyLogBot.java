@@ -27,7 +27,7 @@ public class DailyLogBot {
 			DateTimeFormatter.ofPattern("HH:mm").withZone(DayWindow.SEOUL);
 
 	public static void main(String[] args) {
-		// 판정과 업로드만 건너뛰고 마크다운까지 찍는 실행. 본문 형식을 고치는 사이클이 결과를
+		// 판정과 업로드만 건너뛰고 마크다운까지 찍는 실행. 본문 형식을 고칠 때 결과를
 		// 보는 통로다 — 이미 올라간 날의 dispatch 는 요약 앞 판정에서 끊겨 노트가 없다.
 		// schedule 발화에는 inputs 가 없어 빈 문자열이 오고, 그 값은 여기서 거짓이다
 		boolean dryRun = "true".equals(System.getenv("DRY_RUN"));
@@ -52,12 +52,12 @@ public class DailyLogBot {
 
 		String login = github.get("/user", Map.of()).path("login").asText();
 
-		// 수집 결과를 변수로 받지 않는다. 익명화 이전 값이 스코프에 남아 있으면 다음 사이클이
+		// 수집 결과를 변수로 받지 않는다. 익명화 이전 값이 스코프에 남아 있으면 나중에 고치는 사람이
 		// 무심코 집어 갈 수 있는 자리가 되고, 그 순간 방어선이 한 자리라는 전제가 깨진다
 		AnonymousDay day = Anonymizer.strip(new ActivityCollector(github, login).collect(window));
 		print(login, window, day);
 
-		// 설계 4절 — 커밋 0건인 날은 아무것도 올리지 않는다. 요약도 부르지 않는 것은 없는 하루를
+		// 커밋 0건인 날은 아무것도 올리지 않는다. 요약도 부르지 않는 것은 없는 하루를
 		// 넘기면 모델이 무엇이든 지어내기 때문이다. 빈 기록보다 지어낸 기록이 나쁘다
 		if (day.isEmpty()) {
 			return;

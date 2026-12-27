@@ -27,7 +27,7 @@ public final class NoteAssembler {
 
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
 
-	/** 설계 4절 — study-log 에 분야 관리 화면이 없어 한번 생긴 분야를 지울 수단이 없다. */
+	/** 하나로 고정한다. study-log 에 분야 관리 화면이 없어 한번 생긴 분야를 지울 수단이 없다. */
 	private static final String CATEGORY = "개발";
 
 	private static final String DELIMITER = "---\n";
@@ -87,8 +87,8 @@ public final class NoteAssembler {
 	 * <p>앉아 있던 구간은 싣지 않는다. 프론트매터 {@code end} 는 실제 시각이 아니라
 	 * {@code start + 앉은 시간 합} 이라, 진짜 시각을 옆에 세우면 한 노트가 두 시각을 말한다 —
 	 * {@code end: "16:51"} 아래에 {@code 19:14~19:49} 가 서는 식이다. 실제 종료 시각을 쓰려면
-	 * study-log 의 duration 이 공백까지 세는 통짜가 되므로, 그 선택은 {@link Sessions} 를 들인
-	 * 사이클이 이미 반대쪽으로 정했다.
+	 * study-log 의 duration 이 공백까지 세는 통짜가 되는데, {@link Sessions} 는 그 반대로
+	 * 자리에 없던 시간을 빼려고 있다.
 	 *
 	 * <p>건수는 private 까지 센다. 옆에 붙는 구간이 private 커밋 시각으로도 그려져서, 건수만
 	 * 공개분이면 한 줄 안에서 분모가 갈린다 — 공개 2건 · 비공개 6건인 날이 {@code 커밋 2건 ·

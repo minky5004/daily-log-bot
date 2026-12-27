@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 public final class Uploader {
 
 	/**
-	 * 목록 응답에서 세션 한 줄의 유무. 설계 7절이 「선택자에 묶이는 유일한 지점」이라 부른 곳이다.
+	 * 목록 응답에서 세션 한 줄의 유무. 중복 판정이 study-log 의 HTML 모양에 기대는 유일한 지점이다.
 	 *
 	 * <p>{@code session} 을 공백으로 나뉜 온전한 클래스 토큰으로만 본다 — {@code \\bsession\\b} 는
 	 * 하이픈도 단어 경계로 쳐 {@code class="session-note"} 같은 뒷날의 접두까지 걸리고, 그러면
@@ -58,7 +58,7 @@ public final class Uploader {
 	/**
 	 * 서버가 실제로 새로 담았으면 {@code true}, 이미 있어 건너뛰었으면 {@code false} — 선조회로
 	 * 걸러진 날도, 조회와 업로드 사이에 끼어든 기록을 서버가 건너뛴 날도 같은 {@code false} 다.
-	 * 업로드가 실패로 끝나면 예외를 던져 워크플로를 실패로 세운다 — 설계 4절 그대로다.
+	 * 업로드가 실패로 끝나면 예외를 던져 워크플로를 실패로 세운다.
 	 */
 	public boolean publish(TilNote note) {
 		if (alreadyPublished(note.date())) {
