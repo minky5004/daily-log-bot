@@ -2,9 +2,14 @@
 
 📎 [Notion 정리](https://app.notion.com/p/3e47b7516d7c81df84d9f28c007b1ffa)
 
-> 매일 자정 · 계정 전체(코테 풀이 리포 제외)의 그날 커밋과 PR 로 접은 TIL 한 장을 [study-log](https://study-log-n6ez.onrender.com) 에 올리는 봇
+![CI](https://github.com/minky5004/daily-log-bot/actions/workflows/ci.yml/badge.svg)
 
-**산출물 — [봇이 올린 기록](https://study-log-n6ez.onrender.com/logs?keyword=%EA%B0%9C%EB%B0%9C%20%EA%B8%B0%EB%A1%9D)** · 이 도구의 결과물은 배포된 화면 아닌 매일 쌓이는 기록 · 무료 티어 · 첫 접속은 기동 대기 약 3분
+> 하루 한 번, 전날 GitHub 에 올린 커밋과 PR 을 모아 TIL 한 편으로 정리하고 [study-log](https://study-log-n6ez.onrender.com) 에 올리는 봇
+
+**산출물 — [봇이 올린 기록](https://study-log-n6ez.onrender.com/logs?keyword=%EA%B0%9C%EB%B0%9C%20%EA%B8%B0%EB%A1%9D)** — 로그인 없이 열람 · 무료 티어 · 첫 접속은 기동 대기 약 3분
+
+자체 화면이 없는 도구라 결과물은 study-log 에 쌓이는 기록이다. 계정의 모든 리포를 보되 코딩테스트 풀이 리포는 빼고,
+비공개 리포는 이름과 내용을 지운 채 건수와 시각만 남긴다.
 
 ![study-log 에 올라간 노트](docs/screenshots/note.png)
 
@@ -61,7 +66,9 @@ gh workflow run daily-log.yml --ref dev -f date=2026-09-25 -R minky5004/daily-lo
 
 ```
 daily-log-bot/
-├── .github/workflows/daily-log.yml   KST 자정 cron · 90분 뒤 백업 발화 · 수동 실행(날짜 지정 되돌리기 · dry-run) · 결번 확정 시 실패 이슈
+├── .github/workflows/
+│   ├── ci.yml                    푸시마다 빌드 · 테스트
+│   └── daily-log.yml             매일 00:07 KST 예약(실제 시작은 보통 몇 시간 뒤) · 90분 뒤 백업 예약 · 수동 실행(날짜 지정 되돌리기 · dry-run) · 결번 확정 시 실패 이슈
 └── src/main/java/com/minky/dailylogbot/
     ├── DailyLogBot.java              진입점 — 수집 → 요약 → 조립 → 업로드
     ├── collect/                      GitHub 조회 · KST 하루를 UTC 구간으로(DayWindow)
